@@ -185,6 +185,9 @@ class Bundler extends Cenik
     public function fixBundle(string $bundleCode, string $progress = ''): array
     {
         $group = \AbraFlexi\Code::ensure(\Ease\Shared::cfg('ABRAFLEXI_GROUP', 'code:SADA'));
+        // Loading merges into existing data: a leftover external ID from the
+        // previous bundle would make getRecordIdent() write to that record.
+        $this->dataReset();
         $this->loadFromAbraFlexi($bundleCode);
         $pprice = $this->getDataValue('nakupCena');
         $success = true;
