@@ -1,3 +1,10 @@
+abraflexi-pricefixer (2.12.1) jammy; urgency=medium
+
+  * pricefixone: find pricelist items with expired validity (platiDo) by
+    record ID
+
+ -- vitex <info@vitexsoftware.cz>  Thu, 17 Dec 2026 16:19:27 +0100
+
 abraflexi-pricefixer (2.12.0) jammy; urgency=medium
 
   * feat: add abraflexi-pricefixer-stock command
