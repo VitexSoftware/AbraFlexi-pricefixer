@@ -90,4 +90,22 @@ class BundlerTest extends \PHPUnit\Framework\TestCase
             ['bundle' => 'code:BUNDLE-3', 'progress' => '3/3'],
         ], $bundler->fixed);
     }
+
+    public function testGetItemCodeByIdAddressesRecordDirectly(): void
+    {
+        $bundler = new class() extends Bundler {
+            public string $requested = '';
+
+            public function getFlexiData(string $suffix = '', $conditions = null)
+            {
+                $this->requested = $suffix;
+
+                return $suffix === '31' ? [['kod' => 'NEAKT_ITEM']] : [];
+            }
+        };
+
+        self::assertSame('NEAKT_ITEM', $bundler->getItemCodeById(31));
+        self::assertSame('31', $bundler->requested);
+        self::assertNull($bundler->getItemCodeById(999999));
+    }
 }

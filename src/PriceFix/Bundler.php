@@ -76,7 +76,12 @@ class Bundler extends Cenik
      */
     public function getItemCodeById(int $recordId): ?string
     {
-        $item = $this->getColumnsFromAbraFlexi(['kod'], ['id' => $recordId]);
+        // Address the record directly: filtered listings omit items whose
+        // validity (platiDo) has already expired.
+        $ignoreNotFound = $this->ignoreNotFound;
+        $this->ignoreNotFound = true;
+        $item = $this->getFlexiData((string) $recordId, ['detail' => 'custom:kod']);
+        $this->ignoreNotFound = $ignoreNotFound;
 
         if (!isset($item[0]['kod']) || (string) $item[0]['kod'] === '') {
             return null;

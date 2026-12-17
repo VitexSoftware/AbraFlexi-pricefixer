@@ -57,7 +57,9 @@ if (null !== $inputError) {
     $status = 'error';
     $exitCode = 1;
 } elseif ($pricelistCode === '') {
-    $message = 'Missing pricelist product code or record ID';
+    $message = $pricelistId === ''
+        ? 'Missing pricelist product code or record ID'
+        : sprintf('No pricelist item code found for record ID: %s', $pricelistId);
     $status = 'error';
     $exitCode = 1;
 } else {
